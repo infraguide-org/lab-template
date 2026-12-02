@@ -10,6 +10,7 @@ set -euo pipefail
 # vars
 NFGD_HOME="/infraguide/setup-sandbox"
 REPO="infraguide-org/lab-template"
+LAB_NAME="${REPO#*/}"
 REF="main"
 CONF_DIR="conf"
 CONF_DEST="$CONF_DIR"
@@ -36,6 +37,10 @@ fi
 
 mkdir -p "$CONF_DEST"
 cp -a "${tmp}/${CONF_DIR}"/* "$CONF_DEST"/
+
+# remember which lab this sandbox runs, create-vm reads it from here;
+# written after the copy, so a file of the lab repo cannot replace it
+echo "LAB_NAME=\"$LAB_NAME\"" > "$CONF_DEST/env.sh"
 
 # lab specific tests are optional, they complete the common ones in tests/
 # and replace those with the same name
