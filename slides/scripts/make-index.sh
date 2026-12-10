@@ -66,7 +66,7 @@ def host(s):
         "fqdn": f"{s['hostname']}.{s['domain']}",
         "cpu": s["cpu"],
         "ram_mb": s["ram"],
-        "disks_gb": s.get("disks") or [],
+        "disks_gb": [int(str(d).split(":")[0]) for d in s.get("disks") or []],
         "airgapped": s.get("airgapped", False),
     }
 
