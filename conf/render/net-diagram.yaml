@@ -1,6 +1,6 @@
 # Source: https://github.com/infraguide-org/lab-template
 # Copyright (c) 2026 infraguide.org, MIT License
-# Layout of the network diagrams, merged with the ones of the dependencies, drawn by scripts/draw/net-diagrams.sh of setup-sandbox.
+# Layout of the network diagrams, replaces the net-diagram.yaml of the dependencies, drawn by scripts/draw/net-diagrams.sh of setup-sandbox.
 # Only the networks listed here are drawn (key = key in network_conf of conf/env/).
 # side:  top | bottom   (default: bottom)
 # style: normal | grey  (default: normal)

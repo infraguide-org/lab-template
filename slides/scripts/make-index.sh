@@ -8,7 +8,7 @@
 # The optional build.yml (status/build.yml) adds a Build section to index.html,
 # the optional env.yaml (merged by merge-lab-conf of setup-sandbox) adds a Hosts section and a hosts object in index.json.
 # An environment diagram at assets/<lab>/env.svg adds an Environment section and a diagram
-# entry (its path) in index.json. The optional net-diagram.yaml (render.yaml of merge-lab-conf) adds,
+# entry (its path) in index.json. The optional net-diagram.yaml (conf/render/, copied by merge-lab-conf) adds,
 # for every network with a focus diagram at assets/<lab>/env-<id>.svg, a link to it and a
 # focus_diagrams entry (id, label, path) in index.json.
 set -euo pipefail
