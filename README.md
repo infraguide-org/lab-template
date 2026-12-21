@@ -38,7 +38,7 @@ lab-<topic>/
 ├── CONTRIBUTING.md    # contribution rules, commit message format
 ├── LICENSE            # MIT License
 ├── README.md          # what the lab is, repository layout, slides
-├── conf/              # env.yaml, net-diagram.yaml, tmuxp.yaml, user-data.yaml
+├── conf/              # meta.yaml, env/, render/, tmuxp/, user-data/, user-data.yaml
 ├── deploy/            # tool configuration, one folder per tool, or a submodule
 ├── modules/           # additional modules (automation, testing), or a submodule
 ├── scripts/           # create-env.sh and glue scripts across the satellites

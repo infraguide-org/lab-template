@@ -9,8 +9,7 @@ on:
       - "slides/src/**"
       - "slides/scripts/**"
       - "status/**"
-      - "conf/env.yaml"
-      - "conf/net-diagram.yaml"
+      - "conf/**"
       - ".github/workflows/slides.yml"
   workflow_dispatch:
 
@@ -36,8 +35,12 @@ jobs:
           repository: infraguide-org/setup-sandbox
           path: .setup-sandbox
 
+      # the configs of the lab merged with the ones of its dependencies (conf/meta.yaml)
+      - name: Merge the configs
+        run: .setup-sandbox/scripts/merge-lab-conf . "$RUNNER_TEMP/lab"
+
       - name: Render network diagrams
-        run: .setup-sandbox/scripts/draw/net-diagrams.sh conf/env.yaml conf/net-diagram.yaml "slides/src/assets/${GITHUB_REPOSITORY#*/lab-}"
+        run: .setup-sandbox/scripts/draw/net-diagrams.sh "$RUNNER_TEMP/lab/env.yaml" "$RUNNER_TEMP/lab/render.yaml" "slides/src/assets/${GITHUB_REPOSITORY#*/lab-}"
 
       - name: Build html, pdf and pptx
         env:
@@ -45,7 +48,7 @@ jobs:
         run: slides/scripts/build.sh slides/src html pdf pptx
 
       - name: Create index.json and index.html
-        run: slides/scripts/make-index.sh "${GITHUB_REPOSITORY#*/lab-}" slides/src slides/dist status/build.yml conf/env.yaml conf/net-diagram.yaml
+        run: slides/scripts/make-index.sh "${GITHUB_REPOSITORY#*/lab-}" slides/src slides/dist status/build.yml "$RUNNER_TEMP/lab/env.yaml" "$RUNNER_TEMP/lab/render.yaml"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4

@@ -1,0 +1,16 @@
+# Source: https://github.com/infraguide-org/lab-template
+# Copyright (c) 2026 infraguide.org, MIT License
+# Layout of the network diagrams, merged with the ones of the dependencies, drawn by scripts/draw/net-diagrams.sh of setup-sandbox.
+# Only the networks listed here are drawn (key = key in network_conf of conf/env/).
+# side:  top | bottom   (default: bottom)
+# style: normal | grey  (default: normal)
+networks:
+  services:     {label: Services,        color: "#2f9e44", side: top}
+  storage0:     {label: Storage Public,  color: "#1971c2"}
+  storage1:     {label: Storage Cluster, color: "#9c36b5"}
+# host_groups: hosts = names or patterns from server_conf (order as in env.yaml)
+#   scalable: true -> only the first and the last host of the group, "..." in between
+host_groups:
+  Monitors:   {hosts: ["cephmon*"]}
+  Grafana:    {hosts: ["cephgra*"]}
+  OSDs:       {hosts: ["cephosd*"], scalable: true}

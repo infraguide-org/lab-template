@@ -6,9 +6,9 @@
 # (download page) into the built slides directory.
 # Usage: make-index.sh <lab> <src-dir> <dist-dir> [build-yml] [env-yaml] [net-diagram-yaml]
 # The optional build.yml (status/build.yml) adds a Build section to index.html,
-# the optional env.yaml (conf/env.yaml) adds a Hosts section and a hosts object in index.json.
+# the optional env.yaml (merged by merge-lab-conf of setup-sandbox) adds a Hosts section and a hosts object in index.json.
 # An environment diagram at assets/<lab>/env.svg adds an Environment section and a diagram
-# entry (its path) in index.json. The optional net-diagram.yaml (conf/net-diagram.yaml) adds,
+# entry (its path) in index.json. The optional net-diagram.yaml (render.yaml of merge-lab-conf) adds,
 # for every network with a focus diagram at assets/<lab>/env-<id>.svg, a link to it and a
 # focus_diagrams entry (id, label, path) in index.json.
 set -euo pipefail
@@ -45,7 +45,8 @@ if [ -n "$diagram" ] && [ -n "$layout" ]; then
   focus=$(python3 - "$layout" "assets/$lab" <<'PY'
 import json, os, sys, yaml
 
-nets = yaml.safe_load(open(sys.argv[1]))["networks"]
+# networks by id, e.g. {storage0: {label: ...}} -> [{id: storage0, label: ...}]
+nets = [{"id": id, **n} for id, n in yaml.safe_load(open(sys.argv[1]))["networks"].items()]
 paths = [(n, f"{sys.argv[2]}/env-{n['id']}.svg") for n in nets]
 json.dump([{"id": n["id"], "label": n["label"], "path": p} for n, p in paths if os.path.isfile(p)], sys.stdout)
 PY
@@ -57,7 +58,8 @@ if [ -n "$env" ]; then
   hosts=$(python3 - "$env" <<'PY'
 import json, sys, yaml
 
-servers = yaml.safe_load(open(sys.argv[1]))["server_conf"]
+# server_conf by hostname, e.g. {dns: {id: 10, ...}} -> [{hostname: dns, id: 10, ...}]
+servers = [{"hostname": h, **s} for h, s in yaml.safe_load(open(sys.argv[1]))["server_conf"].items()]
 base = min((s["domain"] for s in servers), key=lambda d: (d.count("."), len(d)))
 
 def host(s):

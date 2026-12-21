@@ -1,0 +1,124 @@
+# Source: https://github.com/infraguide-org/lab-template
+# Copyright (c) 2026 infraguide.org, MIT License
+---
+# merged with the env files of the dependencies (conf/meta.yaml) by get-config,
+# a value here replaces the one of a dependency
+##############################################################################
+dns_conf:
+  entries:
+    infra:
+      deployment.lab.nfgd.net:                   10.14.0.24
+    storage:
+      dashboard.ceph.services.lab.nfgd.net:      10.34.10.135
+      s3.storage.lab.nfgd.net:                   10.34.10.135
+      s3.svc.lab.nfgd.net:                       10.34.10.135
+      s3.services.lab.nfgd.net:                  10.34.10.135
+##############################################################################
+server_conf:
+  deployment:
+    domain:      "lab.nfgd.net"
+    ram:         4096
+    cpu:         1
+    id:          24
+    networks:    [management, controlplane, storage0]
+    netaddr:     auto
+    disks:       []
+    command:     "curl -sSL --proxy http://proxy.lab.nfgd.net:3128 https://nfgd.net/raw/setup-sandbox/scripts/infra/deployment.sh | bash"
+    airgapped:   soft
+  ############################################################################
+  #  ceph
+  ############################################################################
+  cephmon01:
+    domain:      "strg.lab.nfgd.net"
+    ram:         4096
+    cpu:         1
+    id:          128
+    networks:    [management, storage0, services]
+    netaddr:     auto
+    disks:       ["8:ext4:/var/lib/docker"]
+    airgapped:   true
+  cephmon02:
+    domain:      "strg.lab.nfgd.net"
+    ram:         4096
+    cpu:         1
+    id:          129
+    networks:    [management, storage0, services]
+    netaddr:     auto
+    disks:       ["8:ext4:/var/lib/docker"]
+    airgapped:   true
+  cephmon03:
+    domain:      "strg.lab.nfgd.net"
+    ram:         4096
+    cpu:         1
+    id:          130
+    networks:    [management, storage0, services]
+    netaddr:     auto
+    disks:       ["8:ext4:/var/lib/docker"]
+    airgapped:   true
+  # id: 135 - > HA
+  cephgra01:
+    domain:      "strg.lab.nfgd.net"
+    ram:         4096
+    cpu:         1
+    id:          136
+    networks:    [management, storage0]
+    netaddr:     auto
+    disks:       ["8:ext4:/var/lib/docker"]
+    airgapped:   true
+  ############################################################################
+  #  ceph osd
+  ############################################################################
+  cephosd01:
+    domain:      "strg.lab.nfgd.net"
+    ram:         6144
+    cpu:         2
+    id:          144
+    networks:    [management, storage0, storage1]
+    netaddr:     auto
+    disks:       ["8:ext4:/var/lib/docker", 64, 64, 64]
+    airgapped:   true
+  cephosd02:
+    domain:      "strg.lab.nfgd.net"
+    ram:         6144
+    cpu:         2
+    id:          145
+    networks:    [management, storage0, storage1]
+    netaddr:     auto
+    disks:       ["8:ext4:/var/lib/docker", 64, 64, 64]
+    airgapped:   true
+  cephosd03:
+    domain:      "strg.lab.nfgd.net"
+    ram:         6144
+    cpu:         2
+    id:          146
+    networks:    [management, storage0, storage1]
+    netaddr:     auto
+    disks:       ["8:ext4:/var/lib/docker", 64, 64, 64]
+    airgapped:   true
+  cephosd04:
+    domain:      "strg.lab.nfgd.net"
+    ram:         6144
+    cpu:         2
+    id:          147
+    networks:    [management, storage0, storage1]
+    netaddr:     auto
+    disks:       ["8:ext4:/var/lib/docker", 64, 64, 64]
+    airgapped:   true
+  cephosd05:
+    domain:      "strg.lab.nfgd.net"
+    ram:         6144
+    cpu:         2
+    id:          148
+    networks:    [management, storage0, storage1]
+    netaddr:     auto
+    disks:       ["8:ext4:/var/lib/docker", 64, 64, 64]
+    airgapped:   true
+  cephosd06:
+    domain:      "strg.lab.nfgd.net"
+    ram:         6144
+    cpu:         2
+    id:          149
+    networks:    [management, storage0, storage1]
+    netaddr:     auto
+    disks:       ["8:ext4:/var/lib/docker", 64, 64, 64]
+    airgapped:   true

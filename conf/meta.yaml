@@ -1,0 +1,6 @@
+# Source: https://github.com/infraguide-org/lab-template
+# Copyright (c) 2026 infraguide.org, MIT License
+# the labs this lab builds on: create-env copies their conf/ and tests/ first,
+# then the ones of this lab, and builds their hosts in this order
+dependencies:
+  - setup-sandbox
