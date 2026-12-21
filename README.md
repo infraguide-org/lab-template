@@ -35,7 +35,7 @@ Name a satellite by its **role**, not by the tool that fills the role today. Rol
 ```
 lab-<topic>/
 ├── .github/workflows/slides.yml  # builds the slides and the lab page
-├── CLAUDE.md          # points to CONTRIBUTING.md
+├── AGENTS.md          # for AI tools, points to CONTRIBUTING.md
 ├── CONTRIBUTING.md    # contribution rules, commit message format
 ├── LICENSE            # MIT License
 ├── README.md          # what the lab is, repository layout, slides
