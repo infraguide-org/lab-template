@@ -8,5 +8,6 @@
 set -euo pipefail
 
 LAB_NAME="lab-template"
+NFGD_HOME="/infraguide/setup-sandbox"
 
-source /infraguide/setup-sandbox/scripts/create-env
+source "$NFGD_HOME/scripts/create-env"
