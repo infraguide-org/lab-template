@@ -5,12 +5,10 @@
 # side:  top | bottom   (default: bottom)
 # style: normal | grey  (default: normal)
 networks:
-  services:     {label: Services,        color: "#2f9e44", side: top}
+  services:     {label: Services,        color: "#9c36b5"}
   storage0:     {label: Storage Public,  color: "#1971c2"}
-  storage1:     {label: Storage Cluster, color: "#9c36b5"}
+  management:   {label: Management,      color: "#2f9e44", side: top}
 # host_groups: hosts = names or patterns from server_conf (order as in env.yaml)
 #   scalable: true -> only the first and the last host of the group, "..." in between
 host_groups:
-  Monitors:   {hosts: ["cephmon*"]}
-  Grafana:    {hosts: ["cephgra*"]}
-  OSDs:       {hosts: ["cephosd*"], scalable: true}
+  Nodes:      {hosts: ["node*"], scalable: true}

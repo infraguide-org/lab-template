@@ -7,106 +7,37 @@
 dns_conf:
   entries:
     storage:
-      dashboard.ceph.services.lab.nfgd.net:      10.34.10.135
-      s3.storage.lab.nfgd.net:                   10.34.10.135
-      s3.svc.lab.nfgd.net:                       10.34.10.135
-      s3.services.lab.nfgd.net:                  10.34.10.135
+      dashboard.cloud.services.lab.nfgd.net: 10.34.10.35
+
 ##############################################################################
 server_conf:
   ############################################################################
   #  ceph
   ############################################################################
-  cephmon01:
-    domain:      "strg.lab.nfgd.net"
+  node01:
+    domain:      "cp.lab.nfgd.net"
     ram:         4096
     cpu:         1
-    id:          128
+    id:          32
     networks:    [management, storage0, services]
     netaddr:     auto
-    disks:       ["8:ext4:/var/lib/docker"]
+    disks:       ["8"]
     airgapped:   true
-  cephmon02:
-    domain:      "strg.lab.nfgd.net"
+  node02:
+    domain:      "cp.lab.nfgd.net"
     ram:         4096
     cpu:         1
-    id:          129
+    id:          33
     networks:    [management, storage0, services]
     netaddr:     auto
-    disks:       ["8:ext4:/var/lib/docker"]
+    disks:       ["8"]
     airgapped:   true
-  cephmon03:
-    domain:      "strg.lab.nfgd.net"
+  node03:
+    domain:      "cp.lab.nfgd.net"
     ram:         4096
     cpu:         1
-    id:          130
+    id:          34
     networks:    [management, storage0, services]
     netaddr:     auto
-    disks:       ["8:ext4:/var/lib/docker"]
-    airgapped:   true
-  # id: 135 - > HA
-  cephgra01:
-    domain:      "strg.lab.nfgd.net"
-    ram:         4096
-    cpu:         1
-    id:          136
-    networks:    [management, storage0]
-    netaddr:     auto
-    disks:       ["8:ext4:/var/lib/docker"]
-    airgapped:   true
-  ############################################################################
-  #  ceph osd
-  ############################################################################
-  cephosd01:
-    domain:      "strg.lab.nfgd.net"
-    ram:         6144
-    cpu:         2
-    id:          144
-    networks:    [management, storage0, storage1]
-    netaddr:     auto
-    disks:       ["8:ext4:/var/lib/docker", 64, 64, 64]
-    airgapped:   true
-  cephosd02:
-    domain:      "strg.lab.nfgd.net"
-    ram:         6144
-    cpu:         2
-    id:          145
-    networks:    [management, storage0, storage1]
-    netaddr:     auto
-    disks:       ["8:ext4:/var/lib/docker", 64, 64, 64]
-    airgapped:   true
-  cephosd03:
-    domain:      "strg.lab.nfgd.net"
-    ram:         6144
-    cpu:         2
-    id:          146
-    networks:    [management, storage0, storage1]
-    netaddr:     auto
-    disks:       ["8:ext4:/var/lib/docker", 64, 64, 64]
-    airgapped:   true
-  cephosd04:
-    domain:      "strg.lab.nfgd.net"
-    ram:         6144
-    cpu:         2
-    id:          147
-    networks:    [management, storage0, storage1]
-    netaddr:     auto
-    disks:       ["8:ext4:/var/lib/docker", 64, 64, 64]
-    airgapped:   true
-  cephosd05:
-    domain:      "strg.lab.nfgd.net"
-    ram:         6144
-    cpu:         2
-    id:          148
-    networks:    [management, storage0, storage1]
-    netaddr:     auto
-    disks:       ["8:ext4:/var/lib/docker", 64, 64, 64]
-    airgapped:   true
-  cephosd06:
-    domain:      "strg.lab.nfgd.net"
-    ram:         6144
-    cpu:         2
-    id:          149
-    networks:    [management, storage0, storage1]
-    netaddr:     auto
-    disks:       ["8:ext4:/var/lib/docker", 64, 64, 64]
+    disks:       ["8"]
     airgapped:   true
