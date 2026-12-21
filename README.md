@@ -7,10 +7,10 @@ This repository is a GitHub template. Start a new lab with "Use this template" a
 ## Principles
 
 1. **One entry repository per lab.** It is the only repository a newcomer has to clone. It contains documentation, helper scripts and the list of satellite repositories, nothing else.
-2. **One satellite repository per unit that a tool expects at its repository root.** Examples: the OSISM configuration repository, a Terraform root module, an Ansible collection, an image build project. Such a unit cannot live in a subfolder of another repository.
+2. **One satellite repository per unit that a tool expects at its repository root.** Examples: the OSISM configuration repository - such a unit cannot live in a subfolder of another repository.
 3. **Satellites are pinned.** The entry repository records the exact commit of every satellite, so a lab checkout is reproducible.
 4. **Dependencies point one way.** The entry repository knows its satellites. A satellite never depends on the entry repository, so it can be reused by another lab.
-5. **Secrets stay out of public repositories.** Repositories that contain secrets, even encrypted ones, are private.
+5. **Secrets stay out of public repositories.** Repositories that contain secrets, even encrypted ones, are private. Secrets can be generated to be used within lab, but have not to be checked in.
 
 ## Repository types and naming
 
@@ -28,7 +28,6 @@ Name a satellite by its **role**, not by the tool that fills the role today. Rol
 | `config` | configuration of the deployment tool (for example the OSISM configuration repository, Kolla-Ansible configuration) |
 | `artifacts` | image build definitions, checksums, release manifests (no large binaries) |
 | `modules` | Terraform or Ansible modules |
-| `secrets` | secret material (private) |
 
 ## Layout of an entry repository
 
@@ -143,13 +142,11 @@ git submodule add ../lab-<topic>-config-openstack.git deploy/openstack
 git submodule add ../lab-<topic>-config-ceph.git deploy/ceph
 ```
 
-Split by component only when the tools differ. Parts that share inventory, host names or secrets are easier to keep consistent in one repository.
+Split by component only when the tools differ. Parts that share parts (inventory, host names) are easier to keep consistent in one repository.
 
 ## Secrets and visibility
 
-* Entry repositories are public. Satellites with secrets are private. Without access, the submodule folder stays empty for visitors.
-* Encrypted secrets (for example Ansible Vault files) belong in a private repository. The vault password is never part of a repository. Store it in a password manager.
-* Repositories that hold only configuration without secrets can be public.
+Secrets does not belong to lab respositrores. Labs may need secrets, but secrets should not be a part of a lab. Wheter plain or encrypted ones, avoid to check them in,
 
 ## Creating a new lab
 
