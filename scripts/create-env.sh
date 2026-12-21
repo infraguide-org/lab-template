@@ -11,3 +11,10 @@ LAB_NAME="lab-template"
 NFGD_HOME="/infraguide/setup-sandbox"
 
 source "$NFGD_HOME/scripts/create-env"
+
+##############################################################################
+# the tmux session of the lab on deployment, once it is up, merged with the
+# windows of its dependencies, for the alias lab-stack (scripts/infra/
+# deployment.sh of setup-sandbox)
+wait_for_ssh deployment
+./scripts/get-config conf/tmuxp | ssh deployment "cat > tmuxp.yaml"
