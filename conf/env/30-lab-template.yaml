@@ -6,8 +6,6 @@
 ##############################################################################
 dns_conf:
   entries:
-    infra:
-      deployment.lab.nfgd.net:                   10.14.0.24
     storage:
       dashboard.ceph.services.lab.nfgd.net:      10.34.10.135
       s3.storage.lab.nfgd.net:                   10.34.10.135
@@ -15,16 +13,6 @@ dns_conf:
       s3.services.lab.nfgd.net:                  10.34.10.135
 ##############################################################################
 server_conf:
-  deployment:
-    domain:      "lab.nfgd.net"
-    ram:         4096
-    cpu:         1
-    id:          24
-    networks:    [management, controlplane, storage0]
-    netaddr:     auto
-    disks:       []
-    command:     "curl -sSL --proxy http://proxy.lab.nfgd.net:3128 https://nfgd.net/raw/setup-sandbox/scripts/infra/deployment.sh | bash"
-    airgapped:   soft
   ############################################################################
   #  ceph
   ############################################################################
