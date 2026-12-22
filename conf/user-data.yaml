@@ -1,7 +1,0 @@
-#include
-# Source: https://github.com/infraguide-org/lab-template
-# Copyright (c) 2026 infraguide.org, MIT License
-# cloud-init fetches the parts at boot and merges them in this order: the
-# sandbox, then the lab; the labs it builds on come with create-env (meta.yaml)
-https://nfgd.net/raw/setup-sandbox/conf/user-data/10-sandbox.yaml
-https://nfgd.net/raw/lab-template/conf/user-data/30-lab-template.yaml

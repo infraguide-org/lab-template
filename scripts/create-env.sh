@@ -4,10 +4,10 @@
 #
 # create-env of setup-sandbox (the default), with the settings of this lab:
 # fetches the configs of the lab and of its dependencies (conf/meta.yaml)
-# and builds their hosts. Run as root after the nfgd.net/setup/sandbox script.
+# and builds their hosts. The lab to build comes from conf/env.sh of the
+# sandbox (LAB_NAME). Run as root after the nfgd.net/setup/sandbox script.
 set -euo pipefail
 
-LAB_NAME="lab-template"
 NFGD_HOME="/infraguide/setup-sandbox"
 
 source "$NFGD_HOME/scripts/create-env"
